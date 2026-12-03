@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cermin Diri - Tes Tebak Karakter Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Background Decorative Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-brand-200/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse"></div>
+        <div class="absolute top-1/3 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-teal-200/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        <div class="absolute -bottom-24 left-1/3 w-72 h-72 sm:w-96 sm:h-96 bg-amber-100/60 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="w-full py-5 px-4 sm:px-8 border-b border-slate-200/70 bg-white/70 backdrop-blur-md sticky top-0 z-20">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                        <path d="M12 12 2.1 9.1"/>
+                        <path d="m12 12 3.9 7.8"/>
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900">Cermin<span class="text-brand-600">Diri</span></span>
+            </div>
+            <span class="text-xs font-medium px-3 py-1.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200/60">
+                10 Pertanyaan • Tanpa Skor
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="w-full max-w-2xl">
+            
+            <!-- 1. LAYAR PEMBUKA (INTRO SCREEN) -->
+            <section id="intro-screen" class="bg-white/90 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/60 border border-white p-6 sm:p-10 text-center transition-all duration-300">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-100 text-brand-600 mb-6 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <path d="M12 17h.01"/>
+                    </svg>
+                </div>
+                
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight mb-4 leading-tight">
+                    Kenali Karakter Aslimu Lewat Pilihan Sederhana
+                </h1>
+                
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+                    Tidak ada jawaban benar atau salah, dan tidak ada nilai angka. Setiap pilihanmu pada <strong class="text-slate-800">10 situasi berikut</strong> akan dirangkai menjadi potret kepribadianmu secara utuh.
+                </p>
+
+                <!-- Info Badges -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-left">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+                        <span class="text-xl">🧭</span>
+                        <div>
+                            <p class="font-semibold text-sm text-slate-800">10 Situasi</p>
+                            <p class="text-xs text-slate-500">Pilihan dilema sehari-hari</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+                        <span class="text-xl">✨</span>
+                        <div>
+                            <p class="font-semibold text-sm text-slate-800">Jujur & Spontan</p>
+                            <p class="text-xs text-slate-500">Pilih sesuai kata hatimu</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+                        <span class="text-xl">🧩</span>
+                        <div>
+                            <p class="font-semibold text-sm text-slate-800">Hasil Gabungan</p>
+                            <p class="text-xs text-slate-500">Sintesis 10 karaktermu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 active:scale-[0.98] transition-all cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>Mulai Tebak Karakter</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- 2. LAYAR PERTANYAAN (QUIZ SCREEN) -->
+            <section id="quiz-screen" class="hidden bg-white/95 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/60 border border-white p-6 sm:p-10 transition-all duration-300">
+                
+                <!-- Progress Header -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 mb-2.5">
+                        <span id="question-counter" class="text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Pertanyaan 1 dari 10</span>
+                        <span id="question-category" class="text-slate-400">Cara Pandang Tujuan</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-indigo-500 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="mb-8">
+                    <h2 id="question-text" class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+                        Memuat pertanyaan...
+                    </h2>
+                </div>
+
+                <!-- Options Container -->
+                <div id="options-container" class="space-y-4 mb-8">
+                    <!-- Option A & B injected via JS -->
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center gap-1.5 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <span class="text-xs text-slate-400 italic hidden sm:inline">Pilih salah satu jawaban di atas</span>
+                </div>
+            </section>
+
+            <!-- 3. LAYAR HASIL AKHIR (RESULT SCREEN) -->
+            <section id="result-screen" class="hidden space-y-6 transition-all duration-500">
+                
+                <!-- Main Summary Card -->
+                <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-200/60 border border-white p-6 sm:p-10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            Analisis Karakter Selesai
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">10/10 Terjawab</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">
+                        Potret Gabungan Karaktermu
+                    </h2>
+                    <p class="text-slate-500 text-sm sm:text-base mb-6">
+                        Berikut adalah rangkuman kepribadianmu yang digabungkan dari seluruh pilihan yang kamu ambil tadi:
+                    </p>
+
+                    <!-- Archetype / Tag Chips -->
+                    <div id="trait-badges" class="flex flex-wrap gap-2 mb-6">
+                        <!-- Badges injected by JS -->
+                    </div>
+
+                    <!-- Combined Narrative Paragraph -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-brand-50/90 via-indigo-50/60 to-slate-50 border border-brand-100/80 mb-6">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-brand-900 mb-3 flex items-center gap-2">
+                            <span>🔮</span> Kesimpulan Karakter Utuhmu
+                        </h3>
+                        <div id="combined-summary" class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-3">
+                            <!-- Narrative injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="copyResultText()" class="flex-1 px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base shadow-md active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                            </svg>
+                            <span>Salin Hasil Karakter</span>
+                        </button>
+                        <button onclick="restartQuiz()" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-sm sm:text-base active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                <path d="M3 3v5h5"/>
+                            </svg>
+                            <span>Ulangi Tes</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown Card (10 Questions) -->
+                <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-lg shadow-slate-200/50 border border-white p-6 sm:p-8">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-1">
+                        Rincian Karakter dari Tiap Pertanyaan
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-6">
+                        Lihat bagaimana setiap keputusan kecil mencerminkan sisi dirimu.
+                    </p>
+
+                    <div id="breakdown-list" class="space-y-4">
+                        <!-- 10 cards injected by JS -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Custom Notification Toast (Replaces alert) -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5">
+            <span class="text-emerald-400">✓</span>
+            <span id="toast-message">Hasil berhasil disalin ke papan klip!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 text-center text-xs text-slate-400">
+        <p>Refleksi Diri • Setiap pilihan membentuk keunikan karaktermu</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Data 10 Pertanyaan Tes Karakter
+         * Pertanyaan 1 sesuai persis dengan contoh yang diminta pengguna.
+         * Setiap opsi memiliki:
+         * - label: Teks pilihan
+         * - shortTrait: Julukan karakter singkat (untuk badge & rincian)
+         * - narrativePiece: Potongan kalimat yang akan digabungkan di akhir tes
+         * - icon: Emoji visual
+         */
+        const questionsData = [
+            {
+                id: 1,
+                category: "Strategi & Perjalanan",
+                question: "Ada 2 jalan menuju tujuan yang sama. Jalan pertama mulus dan rata, tapi kekurangannya sangat jauh. Jalan kedua rusak parah, tapi kelebihannya sangat dekat. Mana yang akan kamu pilih?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🛣️",
+                        text: "Pilih jalan 1: Mulus dan rata meskipun jaraknya jauh.",
+                        shortTrait: "Gapapa lama yang penting sampai",
+                        narrativePiece: "Dalam mengejar tujuan, kamu adalah pribadi yang sabar, mengutamakan keamanan, dan berprinsip 'gapapa lama yang penting sampai dengan selamat'."
+                    },
+                    {
+                        id: "B",
+                        icon: "🚵",
+                        text: "Pilih jalan 2: Rusak parah asalkan jaraknya dekat.",
+                        shortTrait: "Suka tantangan dan hasilnya cepat",
+                        narrativePiece: "Dalam mengejar tujuan, kamu menyukai tantangan, berani mengambil risiko, dan berorientasi pada hasil yang cepat."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                category: "Perencanaan vs Spontanitas",
+                question: "Kamu diajak liburan akhir pekan bersama teman-teman ke tempat yang belum pernah dikunjungi. Bagaimana gayamu?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "📋",
+                        text: "Menyusun jadwal detail dari jam keberangkatan, tempat makan, hingga rencana cadangan.",
+                        shortTrait: "Terstruktur dan penuh persiapan",
+                        narrativePiece: "Kamu memiliki jiwa yang terstruktur, teliti, dan merasa tenang ketika segala sesuatunya sudah dipersiapkan dengan matang."
+                    },
+                    {
+                        id: "B",
+                        icon: "🎒",
+                        text: "Langsung berangkat saja, urusan makan dan tempat wisata dipikirkan sambil jalan.",
+                        shortTrait: "Fleksibel dan berjiwa bebas",
+                        narrativePiece: "Kamu adalah sosok yang fleksibel, mudah beradaptasi, dan menikmati kejutan-kejutan spontan dalam hidup."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                category: "Menghadapi Masalah",
+                question: "Saat menghadapi masalah berat yang tiba-tiba muncul dan membuat pikiranmu penuh, apa reaksi pertamamu?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "☕",
+                        text: "Menarik diri sejenak untuk menyendiri agar pikiran tenang sebelum bertindak.",
+                        shortTrait: "Pemikir tenang & reflektif",
+                        narrativePiece: "Ketika badai masalah datang, kamu cenderung reflektif—memilih menenangkan diri terlebih dahulu agar bisa berpikir jernih."
+                    },
+                    {
+                        id: "B",
+                        icon: "🗣️",
+                        text: "Langsung bercerita atau berdiskusi dengan orang terdekat untuk mencari jalan keluar bersama.",
+                        shortTrait: "Terbuka dan kolaboratif",
+                        narrativePiece: "Ketika menghadapi tekanan, kamu lebih nyaman berbagi beban dan mencari sudut pandang baru lewat diskusi terbuka."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                category: "Pengambilan Keputusan",
+                question: "Kamu harus memilih antara dua tawaran: Tawaran A gajinya stabil tapi rutinitasnya monoton, Tawaran B penghasilannya tidak menentu tapi ilmunya sangat baru.",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🏛️",
+                        text: "Memilih Tawaran A demi ketenangan pikiran dan kepastian jangka panjang.",
+                        shortTrait: "Realistis & menghargai stabilitas",
+                        narrativePiece: "Dalam mengambil keputusan besar, kamu bersikap realistis dan sangat menghargai rasa aman serta kestabilan."
+                    },
+                    {
+                        id: "B",
+                        icon: "🚀",
+                        text: "Memilih Tawaran B karena haus pengalaman baru dan peluang berkembang.",
+                        shortTrait: "Eksploratif & haus pertumbuhan",
+                        narrativePiece: "Dalam mengambil keputusan besar, rasa ingin tahumu yang tinggi mendorongmu untuk terus mengeksplorasi hal-hal baru demi bertumbuh."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                category: "Interaksi Sosial",
+                question: "Di sebuah acara kumpul besar yang penuh dengan orang-orang baru, di mana posisimu biasanya?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🎧",
+                        text: "Mengobrol mendalam dengan satu atau dua orang saja di sudut yang agak tenang.",
+                        shortTrait: "Pendengar yang hangat & mendalam",
+                        narrativePiece: "Dalam bersosialisasi, kamu lebih mementingkan kualitas hubungan yang mendalam ketimbang sekadar basa-basi."
+                    },
+                    {
+                        id: "B",
+                        icon: "🎉",
+                        text: "Berpindah dari satu kelompok ke kelompok lain, menyapa dan mencairkan suasana.",
+                        shortTrait: "Supel & pembawa energi positif",
+                        narrativePiece: "Dalam bersosialisasi, kamu mudah membaur, ramah, dan kerap menjadi pencair suasana di lingkungan baru."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                category: "Gaya Bekerja",
+                question: "Ada tugas penting dengan tenggat waktu (deadline) satu minggu lagi. Kapan kamu mulai mengerjakannya?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "⏳",
+                        text: "Dicicil sedikit demi sedikit sejak hari pertama agar tidak terburu-buru.",
+                        shortTrait: "Disiplin & anti panik",
+                        narrativePiece: "Soal tanggung jawab, kamu termasuk orang yang disiplin dan lebih suka mencicil pekerjaan agar terhindar dari rasa panik."
+                    },
+                    {
+                        id: "B",
+                        icon: "⚡",
+                        text: "Dikerjakan menjelang hari terakhir saat adrenalin dan ide muncul maksimal.",
+                        shortTrait: "Kreatif di bawah tekanan",
+                        narrativePiece: "Soal tanggung jawab, kamu tipe yang mampu bekerja ekstra cepat dan tajam ketika berada di bawah tekanan tenggat waktu."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                category: "Kepekaan & Logika",
+                question: "Seorang teman melakukan kesalahan yang merugikan tim, namun ia sedang mengalami masalah keluarga. Bagaimana sikapmu?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🤝",
+                        text: "Memahami kondisinya terlebih dahulu, menghiburnya, lalu membantu menutupi kekurangannya.",
+                        shortTrait: "Berempati tinggi & mengutamakan hati",
+                        narrativePiece: "Kepekaan hatimu sangat kuat; kamu selalu mendahulukan empati dan perasaan orang lain sebelum menilai sebuah kesalahan."
+                    },
+                    {
+                        id: "B",
+                        icon: "⚖️",
+                        text: "Tetap bersimpati, namun tegas menegur secara objektif agar masalah tim segera selesai.",
+                        shortTrait: "Objektif, adil & tegas",
+                        narrativePiece: "Kamu memiliki prinsip yang objektif dan tegas—mampu memisahkan urusan personal dengan tanggung jawab profesional secara adil."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                category: "Manajemen Keuangan",
+                question: "Tiba-tiba kamu mendapatkan bonus uang tunai yang tidak terduga. Apa hal pertama yang terlintas di benakmu?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🏦",
+                        text: "Langsung menyisihkan sebagian besar untuk tabungan atau dana darurat.",
+                        shortTrait: "Bijak & berorientasi masa depan",
+                        narrativePiece: "Dalam mengelola sumber daya, kamu berpikiran jauh ke depan dan bijak menjaga cadangan untuk hari esok."
+                    },
+                    {
+                        id: "B",
+                        icon: "🎁",
+                        text: "Menggunakannya untuk mengapresiasi diri sendiri atau mentraktir orang tersayang.",
+                        shortTrait: "Murah hati & menikmati momen kini",
+                        narrativePiece: "Dalam menikmati hasil kerja keras, kamu murah hati dan percaya bahwa kebahagiaan hari ini juga layak dirayakan."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                category: "Fokus & Ketelitian",
+                question: "Saat melihat sebuah lukisan pemandangan atau proyek besar, apa yang pertama kali menarik perhatianmu?",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🔍",
+                        text: "Detail-detail kecil yang tersembunyi, seperti goresan kuas atau kerapian sudutnya.",
+                        shortTrait: "Teliti & peka terhadap detail",
+                        narrativePiece: "Cara pandangmu sangat jeli; kamu mampu menangkap detail-detail kecil yang sering terlewatkan oleh orang lain."
+                    },
+                    {
+                        id: "B",
+                        icon: "🌅",
+                        text: "Kesan keseluruhan, makna besar, dan suasana yang dibangun oleh karya tersebut.",
+                        shortTrait: "Visioner & melihat gambaran besar",
+                        narrativePiece: "Cara pandangmu bersifat visioner; kamu lebih fokus pada gambaran besar dan tujuan utama dibandingkan hal-hal teknis."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                category: "Kejujuran & Harmoni",
+                question: "Temanmu memakai baju baru yang menurutmu kurang cocok dengannya, lalu ia bertanya, 'Menurutmu gimana?'",
+                options: [
+                    {
+                        id: "A",
+                        icon: "🌸",
+                        text: "Memuji bagian yang bagus agar ia tetap percaya diri dan tidak tersinggung.",
+                        shortTrait: "Penjaga harmoni & diplomatis",
+                        narrativePiece: "Terakhir, kamu adalah penjaga harmoni yang diplomatis dan selalu berusaha menjaga perasaan orang-orang di sekitarmu."
+                    },
+                    {
+                        id: "B",
+                        icon: "💬",
+                        text: "Menyampaikan pendapat jujur dengan halus sambil menyarankan alternatif yang lebih pas.",
+                        shortTrait: "Jujur apa adanya & konstruktif",
+                        narrativePiece: "Terakhir, kamu adalah sosok yang jujur apa adanya dan lebih memilih memberikan masukan konstruktif demi kebaikan orang lain."
+                    }
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let currentIndex = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+
+        // Elemen DOM
+        const introScreen = document.getElementById('intro-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        
+        const questionCounter = document.getElementById('question-counter');
+        const questionCategory = document.getElementById('question-category');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+
+        /**
+         * Memulai kuis dari layar pembuka
+         */
+        function startQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            
+            introScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        /**
+         * Merender pertanyaan aktif dan pilihan jawabannya
+         */
+        function renderQuestion() {
+            const q = questionsData[currentIndex];
+            const total = questionsData.length;
+            const selectedOptionId = userAnswers[currentIndex];
+
+            // Update header & progress bar
+            questionCounter.textContent = `Pertanyaan ${currentIndex + 1} dari ${total}`;
+            questionCategory.textContent = q.category;
+            progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+            
+            // Update teks soal
+            questionText.textContent = `${q.id}. ${q.question}`;
+
+            // Atur tombol sebelumnya
+            prevBtn.disabled = currentIndex === 0;
+
+            // Render opsi jawaban
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt) => {
+                const isSelected = selectedOptionId === opt.id;
+                
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(opt.id);
+                
+                // Styling dinamis jika terpilih vs belum terpilih
+                btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 flex items-start gap-4 cursor-pointer group ${
+                    isSelected 
+                    ? 'border-brand-600 bg-brand-50/70 shadow-md shadow-brand-500/10' 
+                    : 'border-slate-200/80 bg-white hover:border-brand-300 hover:bg-slate-50/80'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center text-2xl transition-transform duration-200 group-hover:scale-105 ${
+                        isSelected ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700'
+                    }">
+                        ${opt.icon}
+                    </div>
+                    <div class="flex-grow pt-0.5">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider ${isSelected ? 'text-brand-700' : 'text-slate-400'}">
+                                Pilihan ${opt.id}
+                            </span>
+                            ${isSelected ? '<span class="text-xs font-semibold text-brand-600 bg-brand-100 px-2 py-0.5 rounded-full">Terpilih</span>' : ''}
+                        </div>
+                        <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed">
+                            ${opt.text}
+                        </p>
+                    </div>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Menangani pemilihan jawaban dan otomatis lanjut ke soal berikutnya
+         */
+        function selectOption(optionId) {
+            userAnswers[currentIndex] = optionId;
+            renderQuestion();
+
+            // Jeda singkat agar pengguna melihat efek pilihan sebelum pindah soal
+            setTimeout(() => {
+                if (currentIndex < questionsData.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }, 320);
+        }
+
+        /**
+         * Kembali ke pertanyaan sebelumnya
+         */
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        /**
+         * Menggabungkan seluruh karakter dari 10 soal dan menampilkannya
+         */
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const traitBadgesEl = document.getElementById('trait-badges');
+            const combinedSummaryEl = document.getElementById('combined-summary');
+            const breakdownListEl = document.getElementById('breakdown-list');
+
+            traitBadgesEl.innerHTML = '';
+            combinedSummaryEl.innerHTML = '';
+            breakdownListEl.innerHTML = '';
+
+            // Kumpulkan objek opsi yang dipilih user
+            const chosenOptions = questionsData.map((q, idx) => {
+                const ansId = userAnswers[idx];
+                const optionObj = q.options.find(o => o.id === ansId) || q.options[0];
+                return {
+                    questionNum: q.id,
+                    category: q.category,
+                    question: q.question,
+                    chosen: optionObj
+                };
+            });
+
+            // 1. Render 10 Badge Karakter Singkat
+            chosenOptions.forEach(item => {
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 shadow-xs';
+                badge.innerHTML = `<span>${item.chosen.icon}</span> <span>${item.chosen.shortTrait}</span>`;
+                traitBadgesEl.appendChild(badge);
+            });
+
+            // 2. Gabungkan narasi menjadi 3 paragraf yang mengalir harmonis
+            const p1 = chosenOptions.slice(0, 4).map(i => i.chosen.narrativePiece).join(' ');
+            const p2 = chosenOptions.slice(4, 7).map(i => i.chosen.narrativePiece).join(' ');
+            const p3 = chosenOptions.slice(7, 10).map(i => i.chosen.narrativePiece).join(' ');
+
+            combinedSummaryEl.innerHTML = `
+                <p>${p1}</p>
+                <p>${p2}</p>
+                <p>${p3}</p>
+            `;
+
+            // 3. Render Rincian per Soal (1 s/d 10)
+            chosenOptions.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                
+                card.innerHTML = `
+                    <div class="space-y-1 max-w-md">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-brand-600 bg-brand-100/80 px-2 py-0.5 rounded-md">Soal #${item.questionNum}</span>
+                            <span class="text-xs font-medium text-slate-400">${item.category}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">${item.question}</p>
+                        <p class="text-xs text-slate-500 italic">Pilihanmu: "${item.chosen.text}"</p>
+                    </div>
+                    <div class="sm:text-right flex-shrink-0 bg-white px-4 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                        <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Karaktermu</span>
+                        <span class="font-display font-bold text-sm text-slate-900 inline-flex items-center gap-1.5 mt-0.5">
+                            <span>${item.chosen.icon}</span>
+                            <span>${item.chosen.shortTrait}</span>
+                        </span>
+                    </div>
+                `;
+                breakdownListEl.appendChild(card);
+            });
+        }
+
+        /**
+         * Mengulang tes dari awal
+         */
+        function restartQuiz() {
+            resultScreen.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Menyalin ringkasan hasil ke clipboard dengan fallback aman untuk iFrame
+         */
+        function copyResultText() {
+            const summaryText = document.getElementById('combined-summary').innerText;
+            const badges = Array.from(document.querySelectorAll('#trait-badges span:last-child'))
+                                .map(el => `• ${el.textContent}`)
+                                .join('\n');
+
+            const fullText = `✨ HASIL TES TEBAK KARAKTERKU ✨\n\n10 Sisi Karakterku:\n${badges}\n\nKesimpulan Gabungan:\n${summaryText}`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = fullText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Hasil karakter berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * Menampilkan notifikasi toast kustom
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
